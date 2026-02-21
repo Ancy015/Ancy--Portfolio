@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ancy | Frontend Developer Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="side-nav">
+            <div class="nav-capsule">
+                <a href="#home" class="nav-item active" title="Home"><i class="fas fa-home"></i></a>
+                <a href="#about" class="nav-item" title="About"><i class="fas fa-user"></i></a>
+                <a href="#skills" class="nav-item" title="Skills"><i class="fas fa-code"></i></a>
+                <a href="#portfolio" class="nav-item" title="Portfolio"><i class="fas fa-briefcase"></i></a>
+                <a href="#education" class="nav-item" title="Education"><i class="fas fa-graduation-cap"></i></a>
+                <a href="#certifications" class="nav-item" title="Certifications"><i class="fas fa-certificate"></i></a>
+                <a href="#contact" class="nav-item" title="Contact"><i class="fas fa-envelope"></i></a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section id="home" class="panel">
+                <div class="hero-container">
+                    <div class="profile-glow">
+                        <div class="profile-circle">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                    </div>
+                    <h1 class="hero-title">I'm <span class="highlight">Ancy</span></h1>
+                    <div class="hero-subtitle">
+                        <span class="cyan">&lt;</span>
+                        <span class="typing-text"></span>
+                        <span class="cursor">|</span>
+                        <span class="cyan">/&gt;</span>
+                    </div>
+                    <p class="hero-desc">
+                        Passionate about building seamless digital experiences. Specializing in modern frontend
+                        technologies and creative UI/UX solutions.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#portfolio" class="btn btn-primary">View My Work</a>
+                        <a href="#contact" class="btn btn-outline">Let's Talk</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">About Me</h2>
+                    <p class="panel-subtitle">The person behind the code</p>
+                </div>
+                <div class="about-card-container">
+                    <div class="about-modern-card">
+                        <h3 class="about-card-title">Who am I?</h3>
+                        <div class="card-line"></div>
+                        <div class="about-card-text">
+                            <p>
+                                I am an enthusiastic Computer Science student with a strong foundation in
+                                problem-solving
+                                and a keen eye for detail. My journey in technology is driven by a desire to create
+                                impactful solutions that make a difference.
+                            </p>
+                            <p>
+                                I enjoy the process of turning complex requirements into simple, beautiful, and
+                                functional interfaces. Currently, I am expanding my skills in full-stack development
+                                while actively contributing to tech communities.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills" class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Skills & Technical Foundation</h2>
+                    <p class="panel-subtitle">Technical Proficiency & Cognitive Arsenal</p>
+                </div>
+
+                <div class="skills-matrix-grid">
+                    <!-- 1. Programming Languages -->
+                    <div class="skill-matrix-card">
+                        <div class="matrix-header">
+                            <div class="matrix-icon-box"><i class="fas fa-terminal"></i></div>
+                            <h3>Programming Languages</h3>
+                        </div>
+                        <div class="matrix-card-body">
+                            <div class="matrix-content-side">
+                                <div class="skills-list-2col">
+                                    <div class="skill-item-row">
+                                        <span class="skill-label-text">Java</span>
+                                        <p class="skill-desc-text">Basic syntax, OOP fundamentals, console-based
+                                            programs
+                                        </p>
+                                    </div>
+                                    <div class="skill-item-row">
+                                        <span class="skill-label-text">JavaScript</span>
+                                        <p class="skill-desc-text">Core concepts & console usage (Improving DOM
+                                            manipulation)</p>
+                                    </div>
+                                    <div class="skill-item-row">
+                                        <span class="skill-label-text">Python</span>
+                                        <p class="skill-desc-text">Fundamental programming knowledge</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="matrix-visual-side">
+                                <div class="circular-skill-orbit" style="--total: 3;">
+                                    <div class="skill-logo-item" style="--i: 0;" title="Java"><i
+                                            class="fab fa-java"></i>
+                                    </div>
+                                    <div class="skill-logo-item" style="--i: 1;" title="JavaScript"><i
+                                            class="fab fa-js"></i></div>
+                                    <div class="skill-logo-item" style="--i: 2;" title="Python"><i
+                                            class="fab fa-python"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Frontend Development -->
+                    <div class="skill-matrix-card">
+                        <div class="matrix-header">
+                            <div class="matrix-icon-box"><i class="fas fa-layer-group"></i></div>
+                            <h3>Frontend Development</h3>
+                        </div>
+                        <div class="matrix-card-body">
+                            <div class="matrix-content-side">
+                                <div class="skills-list-2col">
+                                    <div class="skill-item-row">
+                                        <span class="skill-label-text">HTML</span>
+                                        <p class="skill-desc-text">Structured webpage creation</p>
+                                    </div>
+                                    <div class="skill-item-row">
+                                        <span class="skill-label-text">CSS</span>
+                                        <p class="skill-desc-text">Styling and layout basics</p>
+                                    </div>
+                                    <div class="skill-item-row">
+                                        <span class="skill-label-text">Bootstrap</span>
+                                        <p class="skill-desc-text">Responsive design using grid & components</p>
+                                    </div>
+                                    <div class="skill-item-row">
+                                        <span class="skill-label-text">AI UI Dev</span>
+                                        <p class="skill-desc-text">Using AI tools to generate and refine UI layouts
+                                            manually
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="matrix-visual-side">
+                                <div class="circular-skill-orbit" style="--total: 4;">
+                                    <div class="skill-logo-item" style="--i: 0;" title="HTML5"><i
+                                            class="fab fa-html5"></i>
+                                    </div>
+                                    <div class="skill-logo-item" style="--i: 1;" title="CSS3"><i
+                                            class="fab fa-css3-alt"></i></div>
+                                    <div class="skill-logo-item" style="--i: 2;" title="Bootstrap"><i
+                                            class="fab fa-bootstrap"></i></div>
+                                    <div class="skill-logo-item" style="--i: 3;" title="AI UI"><i
+                                            class="fas fa-robot"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Database -->
+                    <div class="skill-matrix-card">
+                        <div class="matrix-header">
+                            <div class="matrix-icon-box"><i class="fas fa-database"></i></div>
+                            <h3>Database</h3>
+                        </div>
+                        <div class="matrix-card-body">
+                            <div class="matrix-content-side">
+                                <div class="skills-list-2col">
+                                    <div class="skill-item-row">
+                                        <span class="skill-label-text">MySQL</span>
+                                        <p class="skill-desc-text">Basic academic understanding of queries and database
+                                            concepts</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="matrix-visual-side">
+                                <div class="circular-skill-orbit" style="--total: 1;">
+                                    <div class="skill-logo-item" style="--i: 0;" title="MySQL"><i
+                                            class="fas fa-server"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Tools & Platforms -->
+                    <div class="skill-matrix-card">
+                        <div class="matrix-header">
+                            <div class="matrix-icon-box"><i class="fas fa-tools"></i></div>
+                            <h3>Tools & Platforms</h3>
+                        </div>
+                        <div class="matrix-card-body">
+                            <div class="matrix-content-side">
+                                <div class="skills-list-2col">
+                                    <div class="skill-item-row">
+                                        <span class="skill-label-text">VS Code</span>
+                                        <p class="skill-desc-text">Primary IDE for development</p>
+                                    </div>
+                                    <div class="skill-item-row">
+                                        <span class="skill-label-text">Git & GitHub</span>
+                                        <p class="skill-desc-text">Learning stage: Version control and collaboration</p>
+                                    </div>
+                                    <div class="skill-item-row">
+                                        <span class="skill-label-text">Antigravity</span>
+                                        <p class="skill-desc-text">Practical exposure through project work</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="matrix-visual-side">
+                                <div class="circular-skill-orbit" style="--total: 3;">
+                                    <div class="skill-logo-item" style="--i: 0;" title="Git"><i
+                                            class="fab fa-git-alt"></i>
+                                    </div>
+                                    <div class="skill-logo-item" style="--i: 1;" title="GitHub"><i
+                                            class="fab fa-github"></i></div>
+                                    <div class="skill-logo-item" style="--i: 2;" title="Antigravity"><i
+                                            class="fas fa-rocket"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Portfolio Section -->
+            <section id="portfolio" class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Projects & Internship</h2>
+                    <p class="panel-subtitle">Showcasing my technical journey</p>
+                    <div class="toggle-container">
+                        <button class="toggle-btn active" data-target="project-view">Projects</button>
+                        <button class="toggle-btn" data-target="intern-view">Internship</button>
+                    </div>
+                </div>
+
+                <!-- Projects View -->
+                <div id="project-view" class="toggle-content active">
+                    <div class="portfolio-grid">
+                        <!-- Project 1 -->
+                        <div class="portfolio-card">
+                            <h3 class="card-title">1. HEALTH CARD</h3>
+                            <p class="card-text">
+                                A digital health record system that allows users and hospitals to securely access and
+                                manage patient details, reports, and QR codes for quick sharing.
+                            </p>
+                            <a href="https://magenta-lily-8fb530.netlify.app/" target="_blank" class="view-btn">Deploy
+                                Link</a>
+                        </div>
+                        <!-- Project 2 -->
+                        <div class="portfolio-card">
+                            <h3 class="card-title">2. BOLT QUEST — AI POWERED BUILDING</h3>
+                            <p class="card-text">
+                                Developed an AI-based Medical Chatbot using HTML, CSS, and JavaScript as part of the BOT
+                                QUEST event held at Rohini College of Engineering and Technology. The chatbot interacts
+                                with users to identify symptoms, suggests possible diseases, and recommends suitable
+                                medicines.
+                            </p>
+                            <a href="https://preview--digital-doctor-bot.lovable.app/" target="_blank"
+                                class="view-btn">Deploy Link</a>
+                        </div>
+                        <!-- Project 3 -->
+                        <div class="portfolio-card">
+                            <h3 class="card-title">3. Elite Academy (Content Owned Project)</h3>
+                            <p class="card-text">Specialized educational platform for advanced learning and academic
+                                management.</p>
+                            <a href="https://elite-academy-ancyaruldhas.vercel.app/" target="_blank"
+                                class="view-btn">Deploy Link</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Internship View -->
+                <div id="intern-view" class="toggle-content">
+                    <div class="portfolio-grid">
+                        <!-- Internship Task 1 -->
+                        <div class="portfolio-card">
+                            <span class="intern-tag">Task 1 Responsive Landing Page</span>
+                            <h3 class="card-title">Responsive Landing Page</h3>
+                            <p class="card-text">
+                                Created a professional and responsive landing page as part of the Prodigy InfoTech
+                                internship, focusing on modern UI/UX principles and mobile-first design.
+                            </p>
+                            <div class="tech-stack">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="card-btns">
+                                <a href="https://prodigy-wd-01-ncy.vercel.app/" target="_blank"
+                                    class="view-btn small">Live Demo</a>
+                                <a href="https://github.com/Ancy015/PRODIGY_WD_01" target="_blank"
+                                    class="view-btn small">Source Code</a>
+                            </div>
+                        </div>
+
+                        <!-- Internship Task 2 -->
+                        <div class="portfolio-card">
+                            <span class="intern-tag">Task 2 Stopwatch Web Application</span>
+                            <h3 class="card-title">Stopwatch App</h3>
+                            <p class="card-text">
+                                Developed an interactive stopwatch web application with features like start, pause,
+                                reset, and lap time tracking.
+                            </p>
+                            <div class="tech-stack">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="card-btns">
+                                <a href="https://prodigy-wd-02-blush.vercel.app/" target="_blank"
+                                    class="view-btn small">Live Demo</a>
+                                <a href="https://github.com/Ancy015/PRODIGY_WD_02" target="_blank"
+                                    class="view-btn small">Source Code</a>
+                            </div>
+                        </div>
+
+                        <!-- Internship Task 3 -->
+                        <div class="portfolio-card">
+                            <span class="intern-tag">Task 3 Tic-Tac-Toe Web Application</span>
+                            <h3 class="card-title">Tic-Tac-Toe App</h3>
+                            <p class="card-text">
+                                Developed an interactive Tic-Tac-Toe web application with features like player turn
+                                switching, win condition checking, draw detection, and reset functionality.
+                            </p>
+                            <div class="tech-stack">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="card-btns">
+                                <a href="https://prodigy-wd-03-xyz.vercel.app/" target="_blank"
+                                    class="view-btn small">Live Demo</a>
+                                <a href="https://github.com/Ancy015/PRODIGY_WD_03" target="_blank"
+                                    class="view-btn small">Source Code</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section id="education" class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Academic Journey</h2>
+                    <p class="panel-subtitle">Constructing the foundation of knowledge</p>
+                </div>
+
+                <div class="education-timeline">
+                    <!-- College -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="edu-year-badge">2024 - PRESENT</div>
+                            <h3>B.E. Computer Science</h3>
+                            <span class="timeline-college">Stella Mary College of Engineering</span>
+                            <div class="timeline-stats">
+                                <span class="stat-chip">2nd Year</span>
+                                <span class="stat-chip">Engineering</span>
+                            </div>
+                            <p class="timeline-desc">
+                                Specializing in core computing concepts including Advanced Data Structures,
+                                Algorithm Analysis, and Modern Web Architecture. Actively maintaining a high
+                                performance standard while exploring AI integration.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Higher Secondary -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="edu-year-badge">2022 - 2024</div>
+                            <h3>Higher Secondary Education</h3>
+                            <span class="timeline-college">Little Flower Girls’ HSS</span>
+                            <div class="timeline-stats">
+                                <span class="stat-chip">75% Score</span>
+                                <span class="stat-chip">Math/Science</span>
+                            </div>
+                            <p class="timeline-desc">
+                                Specialized in Mathematics and Computer Science streams. Developed
+                                a foundational understanding of logical reasoning and scientific methodology
+                                which sparked my passion for software development.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications & Engagement Section -->
+            <section id="certifications" class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Certifications & Engagement</h2>
+                    <div class="cert-toggle-container">
+                        <button class="cert-toggle-btn active" data-target="cert-view">Certifications</button>
+                        <button class="cert-toggle-btn" data-target="event-view">Event Participation</button>
+                        <button class="cert-toggle-btn" data-target="community-view">Community Involvement</button>
+                    </div>
+                </div>
+
+                <!-- Tab 1: Certifications -->
+                <div id="cert-view" class="cert-toggle-content active">
+                    <div class="cert-grid">
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="dataanalaysis.img.jpeg" alt="Data Analysis"
+                                    onerror="this.src='https://placehold.co/600x400/0d1425/00e5ff?text=Data+Analysis'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>Career Essentials in Data Analysis</h3>
+                                <p class="cert-platform">Microsoft & LinkedIn - 2025</p>
+                                <p class="cert-desc">Mastered data visualization, analytics, and data-driven
+                                    decision-making.</p>
+                            </div>
+                        </div>
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="administration.img.jpeg" alt="System Admin"
+                                    onerror="this.src='https://placehold.co/600x400/0d1425/00e5ff?text=System+Admin'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>Career Essentials in System Administration</h3>
+                                <p class="cert-platform">Microsoft & LinkedIn - 2025</p>
+                                <p class="cert-desc">Gained fundamental knowledge in network security and
+                                    infrastructure.</p>
+                            </div>
+                        </div>
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="github.img.jpeg" alt="GitHub"
+                                    onerror="this.src='https://placehold.co/600x400/0d1425/00e5ff?text=GitHub'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>Career Essentials in GitHub</h3>
+                                <p class="cert-platform">Microsoft & LinkedIn - 2025</p>
+                                <p class="cert-desc">Professional certificate covering version control and
+                                    collaboration.</p>
+                            </div>
+                        </div>
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="operating system.img.jpeg" alt="OS Basics"
+                                    onerror="this.src='https://placehold.co/600x400/0d1425/00e5ff?text=OS+Basics'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>Operating Systems Basics</h3>
+                                <p class="cert-platform">Cisco Academy - 2025</p>
+                                <p class="cert-desc">Understanding of OS architecture, processes, and file systems.</p>
+                            </div>
+                        </div>
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="hardwarebasic.img.jpeg" alt="Hardware Basics"
+                                    onerror="this.src='https://placehold.co/600x400/0d1425/00e5ff?text=Hardware+Basics'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>Computer Hardware Basics</h3>
+                                <p class="cert-platform">Cisco Academy - 2025</p>
+                                <p class="cert-desc">Foundational knowledge in hardware components and troubleshooting.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="microsoftsecurity.img.jpeg" alt="Security Essentials"
+                                    onerror="this.src='https://placehold.co/600x400/0d1425/00e5ff?text=Security+Essentials'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>Security Essentials Professional Certificate</h3>
+                                <p class="cert-platform">Microsoft & LinkedIn - 2025</p>
+                                <p class="cert-desc">Covers Governance, Risk Management, Compliance, and Cloud Security.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="ai.img.jpeg" alt="Generative AI"
+                                    onerror="this.src='https://placehold.co/600x400/0d1425/00e5ff?text=Generative+AI'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>Career Essentials in Generative AI</h3>
+                                <p class="cert-platform">Microsoft & LinkedIn - 2025</p>
+                                <p class="cert-desc">Explored Computer Ethics, AI principles, and Generative
+                                    technologies.</p>
+                            </div>
+                        </div>
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="azure.img.jpeg" alt="Azure AI"
+                                    onerror="this.src='https://placehold.co/600x400/0d1425/00e5ff?text=Azure+AI'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>Azure AI Essentials Certificate</h3>
+                                <p class="cert-platform">Microsoft & LinkedIn - 2025</p>
+                                <p class="cert-desc">Expertise in Machine Learning and Azure AI Studio solutions.</p>
+                            </div>
+                        </div>
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="software.img.jpeg" alt="Software Dev"
+                                    onerror="this.src='https://placehold.co/600x400/0d1425/00e5ff?text=Software+Dev'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>Career Essentials in Software Development</h3>
+                                <p class="cert-platform">Microsoft & LinkedIn - 2025</p>
+                                <p class="cert-desc">Programming concepts and core software methodologies.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Event Participation -->
+                <div id="event-view" class="cert-toggle-content">
+                    <div class="event-wrapper" style="display: flex; flex-direction: column; gap: 2.5rem;">
+                        <!-- EduSprint Hackathon at St. Xavier's -->
+                        <div class="cert-card event-horizontal-card">
+                            <div class="event-slider-container square-format mini">
+                                <div class="event-slider-track">
+                                    <img src="xavieer1.img.jpeg" alt="Hackathon 1"
+                                        onerror="this.src='https://placehold.co/400x400/0d1425/00e5ff?text=Hackathon+1'">
+                                    <img src="xaver2.img.jpeg" alt="Hackathon 2"
+                                        onerror="this.src='https://placehold.co/400x400/0d1425/00e5ff?text=Hackathon+2'">
+                                    <img src="xavier 4.img.jpeg" alt="Hackathon 3"
+                                        onerror="this.src='https://placehold.co/400x400/0d1425/00e5ff?text=Hackathon+3'">
+                                    <img src="xaveri4.img.jpeg" alt="Hackathon 4"
+                                        onerror="this.src='https://placehold.co/400x400/0d1425/00e5ff?text=Hackathon+4'">
+                                </div>
+                            </div>
+                            <div class="cert-info">
+                                <h3>EduSprint AI-Driven Hackathon</h3>
+                                <p class="cert-platform">St. Xavier's Catholic College of Engineering - 2025</p>
+                                <p class="cert-desc">
+                                    • <strong>Teamwork:</strong> Collaborated with brilliant peers to build innovative
+                                    solutions under pressure.
+                                    <br>• <strong>Growth:</strong> Stepped outside my comfort zone to embrace new
+                                    learning environments and competition.
+                                    <br>• <strong>Confidence:</strong> Mastered the art of presenting effective projects
+                                    and sharing visionary ideas.
+                                    <br><br>
+                                    <em style="font-size: 0.9rem; opacity: 0.8;">"This experience has motivated me to
+                                        explore more, learn more, and connect with inspiring people."</em>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- National Level Symposium at Rohini -->
+                        <div class="cert-card event-horizontal-card">
+                            <div class="cert-img-container square-format mini">
+                                <img src="rohini.img.jpeg" alt="National Level Symposium"
+                                    onerror="this.src='https://placehold.co/400x400/0d1425/00e5ff?text=Symposium'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>National Level Symposium</h3>
+                                <p class="cert-platform">Rohini College of Engineering — 2024</p>
+                                <p class="cert-desc">
+                                    • Actively contributed to a high-energy national platform for technical knowledge
+                                    exchange and innovative thinking.
+                                    <br>• Gained invaluable exposure to cutting-edge industry trends and shared ideas
+                                    with brilliant minds.
+                                    <br>• Successfully represented my institution with a positive and growth-oriented
+                                    mindset.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- UI/UX Designing Workshop -->
+                        <div class="cert-card event-horizontal-card">
+                            <div class="event-slider-container square-format mini">
+                                <div class="event-slider-track slider-3">
+                                    <img src="skillup1.img.jpeg" alt="UI/UX 1"
+                                        onerror="this.src='https://placehold.co/400x400/0d1425/00e5ff?text=UI/UX+1'">
+                                    <img src="skillup2.img.jpeg" alt="UI/UX 2"
+                                        onerror="this.src='https://placehold.co/400x400/0d1425/00e5ff?text=UI/UX+2'">
+                                    <img src="skillup3.img.jpeg" alt="UI/UX 3"
+                                        onerror="this.src='https://placehold.co/400x400/0d1425/00e5ff?text=UI/UX+3'">
+                                </div>
+                            </div>
+                            <div class="cert-info">
+                                <h3>UI/UX Designing Workshop</h3>
+                                <p class="cert-platform">Design Mastery & Figma — 2024</p>
+                                <p class="cert-desc">
+                                    • <strong>Fundamentals:</strong> Mastered design principles, branding, and color
+                                    psychology through real-time Figma projects.
+                                    <br>• <strong>Practice:</strong> Applied logo analysis and poster layouts to
+                                    understand how design impacts product experience.
+                                    <br>• <strong>Vision:</strong> Boosted creativity and design thinking to build
+                                    better user-focused solutions.
+                                    <br><br>
+                                    <em style="font-size: 0.9rem; opacity: 0.8;">"Grateful for the guidance, sharpening
+                                        my design skills to create impactful digital products!"</em>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Paper Presentation at Stella Mary's -->
+                        <div class="cert-card event-horizontal-card">
+                            <div class="cert-img-container square-format mini">
+                                <img src="cpty.img.jpeg" alt="CETAS'25 Paper Presentation"
+                                    onerror="this.src='https://placehold.co/400x400/0d1425/00e5ff?text=CETAS+25'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>Paper Presentation CETAS'25</h3>
+                                <p class="cert-platform">Stella Mary's College of Engineering - 2025</p>
+                                <p class="cert-desc">
+                                    • <strong>Research:</strong> Presented a technical paper at the CETAS'25
+                                    inauguration, sharing innovative ideas with an academic audience.
+                                    <br>• <strong>Soft Skills:</strong> Sharpened public speaking and defense skills by
+                                    presenting technical concepts to a panel of experts.
+                                    <br>• <strong>Exposure:</strong> Networked with peers and experts, gaining valuable
+                                    insights from across-institutional technical discussions.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Self Engineering Certification -->
+                        <div class="cert-card event-horizontal-card">
+                            <div class="cert-img-container square-format mini">
+                                <img src="selfenginnering.img.jpeg" alt="Self Engineering Certification"
+                                    onerror="this.src='https://placehold.co/400x400/0d1425/00e5ff?text=Self+Engineering'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>Self Engineering Become Better Yourself</h3>
+                                <p class="cert-platform">Karka Software Academy & Stella Mary's - 2024</p>
+                                <p class="cert-desc">
+                                    • <strong>Growth:</strong> Completed a transformative 4-month program focused on
+                                    self-improvement and holistic professional development.
+                                    <br>• <strong>Professionalism:</strong> Developed crucial soft skills and a growth
+                                    mindset under the guidance of expert mentors.
+                                    <br>• <strong>Milestone:</strong> Successfully navigated a rigorous
+                                    journey of personal discovery from September to December 2024.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- AI Engineers Workshop -->
+                        <div class="cert-card event-horizontal-card">
+                            <div class="cert-img-container square-format mini">
+                                <img src="aiengineering.img.jpeg" alt="AI Engineers Workshop"
+                                    onerror="this.src='https://placehold.co/400x400/0d1425/00e5ff?text=AI+Engineers'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>AI Engineers From Theory to Real World</h3>
+                                <p class="cert-platform">Stella Mary's & EduCAD Tech - 2024</p>
+                                <p class="cert-desc">
+                                    • <strong>Application:</strong> Gained deep insights into bridging the gap between
+                                    theoretical AI concepts and their practical real-world applications.
+                                    <br>• <strong>Methodology:</strong> Explored industry-standard workflows for AI
+                                    engineers to transition from classroom theory to functional solutions.
+                                    <br>• <strong>Future-Ready:</strong> Equipped with the knowledge to apply AI
+                                    principles effectively in future technical projects.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Tech Startup Sensitisation Programme -->
+                        <div class="cert-card event-horizontal-card">
+                            <div class="cert-img-container square-format mini">
+                                <img src="startup.img.jpeg" alt="Tech Startup Sensitisation"
+                                    onerror="this.src='https://placehold.co/400x400/0d1425/00e5ff?text=Startup+Event'">
+                            </div>
+                            <div class="cert-info">
+                                <h3>Tech Startup Sensitisation Programme</h3>
+                                <p class="cert-platform">GENESIS Scheme (MeitY) - CEDI NIT Trichy - 2026</p>
+                                <p class="cert-desc">
+                                    • <strong>Innovation:</strong> Participated in the prestigious GENESIS scheme to
+                                    build foundational knowledge in tech entrepreneurship and startup ecosystems.
+                                    <br>• <strong>Collaboration:</strong> Engaging with CEDI–NIT Trichy to explore
+                                    innovation skills and real-world business strategy.
+                                    <br>• <strong>Entrepreneurship:</strong> A significant milestone in understanding
+                                    the journey from technical idea to building a scalable startup.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Community Involvement -->
+                <div id="community-view" class="cert-toggle-content">
+                    <div class="event-wrapper" style="display: flex; flex-direction: column; gap: 2.5rem;">
+                        <!-- Impact 1 -->
+                        <div class="cert-card event-horizontal-card">
+                            <div class="cert-img-container square-format mini"
+                                style="display: flex; justify-content: center; align-items: center; background: rgba(0, 229, 255, 0.05);">
+                                <i class="fas fa-microchip" style="font-size: 3rem; color: var(--cyan);"></i>
+                            </div>
+                            <div class="cert-info">
+                                <h3>Technical Research & Insights</h3>
+                                <p class="cert-platform">Basher Tech Community - Core Focus</p>
+                                <p class="cert-desc">
+                                    • Actively researching emerging AI trends and modern web architectures to stay at
+                                    the forefront of technology.
+                                    <br>• Analyzing industry case studies to understand scalable system designs and best
+                                    practices.
+                                    <br>• Identifying key technical tools and frameworks that can solve real-world
+                                    development problems.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Impact 2 -->
+                        <div class="cert-card event-horizontal-card">
+                            <div class="cert-img-container square-format mini"
+                                style="display: flex; justify-content: center; align-items: center; background: rgba(0, 229, 255, 0.05);">
+                                <i class="fas fa-project-diagram" style="font-size: 3rem; color: var(--cyan);"></i>
+                            </div>
+                            <div class="cert-info">
+                                <h3>Collaborative Problem Solving</h3>
+                                <p class="cert-platform">Group Problem Solving sessions</p>
+                                <p class="cert-desc">
+                                    • Partnering with brilliant community members to debug complex logic and optimize
+                                    code performance.
+                                    <br>• Participating in technical brainstorms to find creative solutions for
+                                    architectural challenges.
+                                    <br>• Improving collective code quality by through constructive peer reviews and
+                                    logic sharing.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Impact 3 -->
+                        <div class="cert-card event-horizontal-card">
+                            <div class="cert-img-container square-format mini"
+                                style="display: flex; justify-content: center; align-items: center; background: rgba(0, 229, 255, 0.05);">
+                                <i class="fas fa-rocket" style="font-size: 3rem; color: var(--cyan);"></i>
+                            </div>
+                            <div class="cert-info">
+                                <h3>Knowledge Exchange & Mentorship</h3>
+                                <p class="cert-platform">Community Discussion Leading</p>
+                                <p class="cert-desc">
+                                    • Sharing weekly technical learning resources and documentation to help peers grow
+                                    faster.
+                                    <br>• Delivering brief technical walkthroughs on new concepts learned during my
+                                    project journey.
+                                    <br>• Maintaining a positive, growth-oriented environment by encouraging innovation
+                                    in the group.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Get In Touch</h2>
+                    <p class="panel-subtitle">Let's build something together</p>
+                </div>
+                <div class="about-card-container">
+                    <div class="about-modern-card" style="text-align: center;">
+                        <h3 class="about-card-title">Contact Information</h3>
+                        <div class="card-line"></div>
+                        <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+                            I'm currently looking for new opportunities and collaborations.
+                            Feel free to reach out!
+                        </p>
+                        <div class="hero-btns">
+                            <a href="mailto:ancy@example.com" class="btn btn-primary">Email Me</a>
+                            <a href="#" class="btn btn-outline"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                            <a href="#" class="btn btn-outline"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
