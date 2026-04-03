@@ -137,9 +137,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Update visible content with a smooth transition
                 toggleContents.forEach(content => {
-                    content.classList.remove('active');
                     if (content.id === target) {
                         content.classList.add('active');
+                        content.style.display = 'block';
+                    } else {
+                        content.classList.remove('active');
+                        content.style.display = 'none';
                     }
                 });
             });
@@ -177,13 +180,566 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Update visible content
                 certToggleContents.forEach(content => {
-                    content.classList.remove('active');
                     if (content.id === target) {
                         content.classList.add('active');
+                        content.style.display = 'block';
+                    } else {
+                        content.classList.remove('active');
+                        content.style.display = 'none';
                     }
                 });
             });
         });
     }
 
+    // Community modal viewer (keeps the grid layout unchanged)
+    const communityImageCards = Array.from(document.querySelectorAll('#communityEventGrid .event-main-photo'));
+    const communityModal = document.getElementById('communityModal');
+    const communityModalImage = document.getElementById('communityModalImage');
+    const communityModalTitle = document.getElementById('communityModalTitle');
+    const communityModalMeta = document.getElementById('communityModalMeta');
+    const communityModalDesc = document.getElementById('communityModalDesc');
+    const communityPrevBtn = document.getElementById('communityPrevBtn');
+    const communityNextBtn = document.getElementById('communityNextBtn');
+    const communityModalClose = document.getElementById('communityModalClose');
+
+    const communityDetailMap = {
+        'basher.img.jpeg': {
+            title: 'Community Hub',
+            meta: 'Basher Community Event',
+            desc: 'A collaborative event where members shared project ideas, discussed workflows, and learned through peer mentoring.'
+        },
+        'techwork.img.jpeg': {
+            title: 'Innovation Lab',
+            meta: 'Hands-on Collaboration',
+            desc: 'Focused on practical building sessions, code discussions, and teamwork to create useful prototypes.'
+        },
+        'ai.img.jpeg': {
+            title: 'AI Integration',
+            meta: 'Applied AI Session',
+            desc: 'Explored AI-based solutions and how to integrate them into student projects for real-world impact.'
+        },
+        'github.img.jpeg': {
+            title: 'Open Source',
+            meta: 'GitHub Contribution Event',
+            desc: 'Covered contribution workflow, collaboration etiquette, and version control best practices in team projects.'
+        },
+        'dataanalaysis.img.jpeg': {
+            title: 'Data Insights',
+            meta: 'Data Discussion Event',
+            desc: 'Discussed analytics fundamentals, data storytelling, and using insights to improve decision-making.'
+        }
+    };
+
+    let communityIndex = 0;
+
+    function getCommunityCardDetails(imageElement) {
+        const eventBox = imageElement.closest('.community-event-box');
+        if (!eventBox) {
+            return {
+                title: 'Community Event',
+                meta: 'Community Innovation',
+                desc: 'Community event snapshot and activity details.'
+            };
+        }
+
+        const titleElement = eventBox.querySelector('.event-box-header h4');
+        const metaElement = eventBox.querySelector('.event-box-meta');
+        const descElement = eventBox.querySelector('.event-box-footer p');
+
+        return {
+            title: titleElement ? titleElement.textContent : 'Community Event',
+            meta: metaElement ? metaElement.textContent : 'Community Innovation',
+            desc: descElement ? descElement.textContent : 'Community event snapshot and activity details.'
+        };
+    }
+
+    function getCommunityDetails(src, fallbackAlt) {
+        const fileName = src.split('/').pop().split('?')[0];
+        return communityDetailMap[fileName] || {
+            title: fallbackAlt || 'Community Event',
+            meta: 'Community Innovation',
+            desc: 'Community event snapshot and activity details.'
+        };
+    }
+
+    function renderCommunityModal(index) {
+        if (!communityImageCards.length || !communityModalImage) return;
+
+        const selected = communityImageCards[index];
+        const details = getCommunityCardDetails(selected);
+
+        communityModalImage.src = selected.getAttribute('src') || '';
+        communityModalImage.alt = selected.getAttribute('alt') || 'Community Event Image';
+        if (communityModalTitle) communityModalTitle.textContent = details.title;
+        if (communityModalMeta) communityModalMeta.textContent = details.meta;
+        if (communityModalDesc) communityModalDesc.textContent = details.desc;
+    }
+
+    function openCommunityModal(index) {
+        if (!communityModal) return;
+        communityIndex = index;
+        renderCommunityModal(communityIndex);
+        communityModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCommunityModal() {
+        if (!communityModal) return;
+        communityModal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    if (communityImageCards.length > 0 && communityModal) {
+        communityImageCards.forEach((img, index) => {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openCommunityModal(index);
+            });
+        });
+
+        if (communityPrevBtn) {
+            communityPrevBtn.addEventListener('click', () => {
+                communityIndex = (communityIndex - 1 + communityImageCards.length) % communityImageCards.length;
+                renderCommunityModal(communityIndex);
+            });
+        }
+
+        if (communityNextBtn) {
+            communityNextBtn.addEventListener('click', () => {
+                communityIndex = (communityIndex + 1) % communityImageCards.length;
+                renderCommunityModal(communityIndex);
+            });
+        }
+
+        if (communityModalClose) {
+            communityModalClose.addEventListener('click', closeCommunityModal);
+        }
+
+        communityModal.addEventListener('click', (e) => {
+            if (e.target === communityModal) closeCommunityModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!communityModal.classList.contains('active')) return;
+            if (e.key === 'Escape') closeCommunityModal();
+            if (e.key === 'ArrowLeft' && communityPrevBtn) communityPrevBtn.click();
+            if (e.key === 'ArrowRight' && communityNextBtn) communityNextBtn.click();
+        });
+    }
+
+    // Event box grid (one event per box, supports image/video media)
+    const communityEventGrid = document.getElementById('communityEventGrid');
+    const eventBoxModal = document.getElementById('eventBoxModal');
+    const eventBoxModalImage = document.getElementById('eventBoxModalImage');
+    const eventBoxModalVideo = document.getElementById('eventBoxModalVideo');
+    const eventBoxModalTitle = document.getElementById('eventBoxModalTitle');
+    const eventBoxModalMeta = document.getElementById('eventBoxModalMeta');
+    const eventBoxModalDesc = document.getElementById('eventBoxModalDesc');
+    const eventBoxPrevBtn = document.getElementById('eventBoxPrevBtn');
+    const eventBoxNextBtn = document.getElementById('eventBoxNextBtn');
+    const eventBoxModalClose = document.getElementById('eventBoxModalClose');
+
+    const communityEvents = [
+        {
+            title: 'Badge Day Celebration',
+            meta: 'Byte Bash Blitz - 2025',
+            desc: '✨ Proud to share a milestone in my learning journey. Through consistent effort and collaboration, I earned recognition as a certified Basher in the Byte Bash Blitz program. This experience helped me step out of my comfort zone, strengthen my problem-solving skills, and grow both technically and personally. More than just an achievement, it reflects my commitment to continuous learning and improvement. Grateful for the support from mentors and the community. Looking forward to growing further. 💻✨',
+            photos: [
+                'assets/basher.img.jpeg',
+                'assets/bashercerification.img.jpeg',
+                'assets/badgedaymasterclan.img.jpeg',
+                'assets/badgeday.img.jpeg'
+            ]
+        },
+        {
+            title: 'Clan Selection',
+            meta: 'First Day as Rookie',
+            desc: '🤍 On my very first day, I started as a rookie with uncertainty but strong determination. Through consistent effort and hard work, I was selected as a Rookie . This experience pushed me out of my comfort zone and helped me grow independently. It also gave me confidence to step forward and engage without hesitation.☺️',
+            photos: [
+                'assets/clanselection.img.jpeg'
+            ]
+        },
+        {
+            title: 'Weekly Bash 18',
+            meta: 'First Success',
+            desc: '✨ Happy to share a proud moment from Weekly Bash 18. 🎮 Secured 3rd place in the gaming session. It was an exciting experience filled with teamwork and fun challenges. This event helped me improve my focus and quick decision-making skills. Grateful for the opportunity to learn and compete. Looking forward to achieving more in the future!',
+            photos: [
+                'assets/quiz win.img.jpeg'
+            ]
+        },
+        {
+            title: 'Weekly Bash 21',
+            meta: 'Group Work',
+            desc: '✨ Proud to share my experience from Weekly Bash 21. Secured a win in the quiz competition and gained insights into Vibe Coding, building with confidence not fear. Learned that everyone’s learning journey is unique and to avoid overthinking challenges. One key takeaway was that instead of saying “I don’t know,” it is better to try and fail This experience strengthened my mindset to learn, adapt, and grow continuously. 💻✨',
+            photos: [
+                'assets/game.img.jpeg',
+                'assets/video.img.mp4',
+                'assets/quize2win.img.jpeg'
+            ]
+        },
+        {
+            title: 'First Time on Stage',
+            meta: 'Group Work',
+            desc: 'For the first time, I got the opportunity to handle and present a session in front of everyone. Despite initial nervousness, I stepped forward and confidently delivered my part. This experience helped me improve my communication and presentation skills. It also pushed me out of my comfort zone and gave me real confidence.🤗🤗',
+            photos: [
+                'assets/tech memes.img.jpeg'
+            ]
+        },
+        {
+            title: 'Byte Bash Blitz',
+            meta: 'Coding Competition - 2025',
+            desc: 'Snapshots from the high-energy coding competition, featuring winners and project demos.',
+            photos: [
+                'assets/badgeday.img.jpeg',
+                'assets/bashercerification.img.jpeg',
+                'assets/clanselection.img.jpeg',
+                'assets/badgedaymasterclan.img.jpeg'
+            ]
+        },
+        {
+            title: 'Tech Innovation Expo',
+            meta: 'Exhibition - 2025',
+            desc: 'A showcase of cutting-edge technologies and student-led prototypes in the innovation lab.',
+            photos: [
+                'assets/techwork.img.jpeg',
+                'assets/ai.img.jpeg',
+                'assets/github.img.jpeg',
+                'assets/basher.img.jpeg'
+            ]
+        },
+        {
+            title: 'AI Workshop Series',
+            meta: 'Learning Segment',
+            desc: 'Interactive sessions focused on machine learning, data science, and AI tool integration.',
+            photos: [
+                'assets/ai.img.jpeg',
+                'assets/dataanalaysis.img.jpeg',
+                'assets/techwork.img.jpeg',
+                'assets/github.img.jpeg'
+            ]
+        },
+        {
+            title: 'Open Source Day',
+            meta: 'Collaboration Event',
+            desc: 'Celebrating open-source contributions and community-driven development practices.',
+            photos: [
+                'assets/github.img.jpeg',
+                'assets/bashercerification.img.jpeg',
+                'assets/clanselection.img.jpeg',
+                'assets/badgeday.img.jpeg'
+            ]
+        }
+    ];
+
+    let activeEventIndex = 0;
+    let activePhotoIndex = 0;
+
+    function getEventMediaType(src) {
+        return /\.(mp4|webm|ogg)(\?|#|$)/i.test(src) ? 'video' : 'image';
+    }
+
+    function getEventMediaItem(src, eventTitle, index) {
+        const type = getEventMediaType(src);
+        return {
+            src,
+            type,
+            alt: `${eventTitle} ${type === 'video' ? 'Video' : 'Photo'} ${index + 1}`
+        };
+    }
+
+    function renderMediaPreview(container, mediaItem) {
+        container.innerHTML = '';
+
+        if (mediaItem.type === 'video') {
+            const video = document.createElement('video');
+            video.className = 'event-main-video';
+            video.src = mediaItem.src;
+            video.muted = true;
+            video.loop = true;
+            video.autoplay = true;
+            video.playsInline = true;
+            video.controls = false;
+            video.preload = 'metadata';
+            video.onerror = function () {
+                const fallback = document.createElement('div');
+                fallback.className = 'event-media-fallback';
+                fallback.textContent = 'Video preview unavailable';
+                container.appendChild(fallback);
+            };
+            container.appendChild(video);
+            return;
+        }
+
+        const img = document.createElement('img');
+        img.src = mediaItem.src;
+        img.alt = mediaItem.alt;
+        img.className = 'event-main-photo';
+        img.onerror = function () {
+            this.src = 'https://placehold.co/600x400/0d1425/00e5ff?text=Community+Event';
+        };
+        container.appendChild(img);
+    }
+
+    function mountEventMedia(mediaContainer, mediaItem, prevBtn, nextBtn, indicator) {
+        renderMediaPreview(mediaContainer, mediaItem);
+        const currentMedia = mediaContainer.querySelector('.event-main-photo, .event-main-video');
+
+        if (currentMedia) {
+            currentMedia.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const currentBox = mediaContainer.closest('.community-event-box');
+                const currentIdx = currentBox ? parseInt(currentBox.getAttribute('data-photo-index'), 10) : 0;
+                const eventIndex = currentBox ? parseInt(currentBox.getAttribute('data-event-id'), 10) : 0;
+                activeEventIndex = eventIndex;
+                activePhotoIndex = currentIdx;
+                openEventModal(eventIndex);
+            });
+        }
+
+        mediaContainer.appendChild(currentMedia);
+        mediaContainer.appendChild(prevBtn);
+        mediaContainer.appendChild(nextBtn);
+        mediaContainer.appendChild(indicator);
+    }
+
+    function renderEventModal() {
+        if (!eventBoxModalImage) return;
+        const event = communityEvents[activeEventIndex];
+        const mediaSrc = event.photos[activePhotoIndex];
+        const mediaType = getEventMediaType(mediaSrc);
+
+        if (eventBoxModalTitle) eventBoxModalTitle.textContent = event.title;
+        if (eventBoxModalMeta) eventBoxModalMeta.textContent = event.meta;
+        if (eventBoxModalDesc) eventBoxModalDesc.textContent = event.desc;
+
+        if (eventBoxModalVideo) eventBoxModalVideo.pause();
+
+        if (mediaType === 'video' && eventBoxModalVideo) {
+            eventBoxModalImage.hidden = true;
+            eventBoxModalVideo.hidden = false;
+            eventBoxModalVideo.src = mediaSrc;
+            eventBoxModalVideo.play().catch(() => {});
+            return;
+        }
+
+        eventBoxModalVideo.hidden = true;
+        eventBoxModalVideo.removeAttribute('src');
+        eventBoxModalVideo.load();
+        eventBoxModalImage.hidden = false;
+        eventBoxModalImage.src = mediaSrc;
+        eventBoxModalImage.alt = `${event.title} Photo ${activePhotoIndex + 1}`;
+    }
+
+    function openEventModal(eventIndex) {
+        if (!eventBoxModal) return;
+        activeEventIndex = eventIndex;
+        // activePhotoIndex is now set by the caller (the box click listener)
+        renderEventModal();
+        eventBoxModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeEventModal() {
+        if (!eventBoxModal) return;
+        eventBoxModal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    if (communityEventGrid) {
+        communityEvents.forEach((event, eventIndex) => {
+            const box = document.createElement('div');
+            box.className = 'community-event-box';
+            box.setAttribute('data-event-id', eventIndex);
+            box.setAttribute('data-photo-index', 0);
+
+            // 1. Header Area
+            const header = document.createElement('div');
+            header.className = 'event-box-header';
+            
+            const title = document.createElement('h4');
+            title.textContent = event.title;
+            
+            const meta = document.createElement('span');
+            meta.className = 'event-box-meta';
+            meta.textContent = event.meta;
+            
+            header.appendChild(title);
+            header.appendChild(meta);
+
+            // 2. Image Container (The Carousel)
+            const mediaContainer = document.createElement('div');
+            mediaContainer.className = 'event-media-container';
+
+            const mediaItem = getEventMediaItem(event.photos[0], event.title, 0);
+
+            // Navigation Buttons
+            const prevBtn = document.createElement('button');
+            prevBtn.type = 'button';
+            prevBtn.className = 'event-nav-btn prev';
+            prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prevBtn.ariaLabel = 'Previous Photo';
+
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'event-nav-btn next';
+            nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            nextBtn.ariaLabel = 'Next Photo';
+
+            // Photo Indicator
+            const indicator = document.createElement('div');
+            indicator.className = 'event-photo-indicator';
+            indicator.textContent = `1 / ${event.photos.length}`;
+
+            mountEventMedia(mediaContainer, mediaItem, prevBtn, nextBtn, indicator);
+
+            // 3. Footer/Desc Area
+            const footer = document.createElement('div');
+            footer.className = 'event-box-footer';
+            
+            const desc = document.createElement('p');
+            desc.textContent = event.desc;
+            
+            footer.appendChild(desc);
+
+            // Assemble
+            box.appendChild(header);
+            box.appendChild(mediaContainer);
+            box.appendChild(footer);
+            communityEventGrid.appendChild(box);
+
+            // Logic for internal navigation
+            const updatePhoto = (newIdx) => {
+                const total = event.photos.length;
+                const idx = (newIdx + total) % total;
+                box.setAttribute('data-photo-index', idx);
+                mountEventMedia(mediaContainer, getEventMediaItem(event.photos[idx], event.title, idx), prevBtn, nextBtn, indicator);
+                indicator.textContent = `${idx + 1} / ${total}`;
+            };
+
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const currentIdx = parseInt(box.getAttribute('data-photo-index'));
+                updatePhoto(currentIdx - 1);
+            });
+
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const currentIdx = parseInt(box.getAttribute('data-photo-index'));
+                updatePhoto(currentIdx + 1);
+            });
+
+            // Click anywhere on the box to open zoomed modal with the current photo.
+            box.addEventListener('click', (e) => {
+                if (e.target.closest('button') || e.target.classList.contains('event-main-photo')) return;
+                const currentIdx = parseInt(box.getAttribute('data-photo-index'));
+                activeEventIndex = eventIndex;
+                activePhotoIndex = currentIdx;
+                openEventModal(eventIndex);
+            });
+
+        });
+    }
+
+    if (eventBoxModal) {
+        if (eventBoxPrevBtn) {
+            eventBoxPrevBtn.addEventListener('click', () => {
+                const currentEvent = communityEvents[activeEventIndex];
+                activePhotoIndex = (activePhotoIndex - 1 + currentEvent.photos.length) % currentEvent.photos.length;
+                renderEventModal();
+            });
+        }
+
+        if (eventBoxNextBtn) {
+            eventBoxNextBtn.addEventListener('click', () => {
+                const currentEvent = communityEvents[activeEventIndex];
+                activePhotoIndex = (activePhotoIndex + 1) % currentEvent.photos.length;
+                renderEventModal();
+            });
+        }
+
+        if (eventBoxModalClose) {
+            eventBoxModalClose.addEventListener('click', closeEventModal);
+        }
+
+        eventBoxModal.addEventListener('click', (e) => {
+            if (e.target === eventBoxModal) closeEventModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!eventBoxModal.classList.contains('active')) return;
+            if (e.key === 'Escape') closeEventModal();
+            if (e.key === 'ArrowLeft' && eventBoxPrevBtn) eventBoxPrevBtn.click();
+            if (e.key === 'ArrowRight' && eventBoxNextBtn) eventBoxNextBtn.click();
+        });
+    }
+
+    // Gallery Expansion Logic
+    const galleryItems = document.querySelectorAll('.collage-item');
+    const galleryOverlay = document.getElementById('galleryOverlay');
+    const galleryClose = document.querySelector('.gallery-close');
+    const expandedImg = document.getElementById('expandedImg');
+    const expandedTitle = document.getElementById('expandedTitle');
+    const expandedDesc = document.getElementById('expandedDesc');
+    const expandedDate = document.getElementById('expandedDate');
+    const expandedLoc = document.getElementById('expandedLoc');
+
+    if (galleryItems && galleryOverlay) {
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img').src;
+                const title = item.getAttribute('data-title');
+                const desc = item.getAttribute('data-desc');
+                const date = item.getAttribute('data-date');
+                const loc = item.getAttribute('data-loc');
+
+                expandedImg.src = img;
+                expandedTitle.textContent = title;
+                expandedDesc.textContent = desc;
+                expandedDate.innerHTML = `<i class="fas fa-calendar-alt"></i> ${date}`;
+                expandedLoc.innerHTML = `<i class="fas fa-map-marker-alt"></i> ${loc}`;
+
+                galleryOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        const closeGallery = () => {
+            galleryOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        if (galleryClose) galleryClose.addEventListener('click', closeGallery);
+        galleryOverlay.addEventListener('click', (e) => {
+            if (e.target === galleryOverlay) closeGallery();
+        });
+    }
+
+    // Contact Form Handling
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            // Here you would typically send the form data to a backend
+            // For now, we'll just show a success message
+            alert(`Thank you ${name}! Your message has been received. I'll get back to you soon at ${email}`);
+            
+            // Reset form
+            contactForm.reset();
+        });
+    }
 });
