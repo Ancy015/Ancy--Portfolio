@@ -67,7 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let phraseIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
-    let deleteOffset = 0;
 
     function typeEffect() {
         const currentPhrase = phrases[phraseIndex];
@@ -79,18 +78,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (charIndex > currentPhrase.length) {
                 isDeleting = true;
-                deleteOffset = 0; // Initialize deletion from the start
+                charIndex = currentPhrase.length; // Start deleting from the last character
                 setTimeout(typeEffect, 2000); // Pause after typing
                 return;
             }
             setTimeout(typeEffect, 100);
         } else {
-            // Deleting: Custom "Left to Right" deletion as requested
-            // We remove characters from the BEGINNING of the string
-            textElement.textContent = currentPhrase.substring(deleteOffset);
-            deleteOffset++;
+            // Deleting: Standard backspacing (Smooth and modern)
+            textElement.textContent = currentPhrase.substring(0, charIndex);
+            charIndex--;
 
-            if (deleteOffset > currentPhrase.length) {
+            if (charIndex < 0) {
                 isDeleting = false;
                 phraseIndex = (phraseIndex + 1) % phrases.length;
                 charIndex = 0; // Reset for next phrase
@@ -103,23 +101,60 @@ document.addEventListener('DOMContentLoaded', () => {
 
     typeEffect();
 
-    // premium Reveal Animation for Skills & Education
-    const revealCards = document.querySelectorAll('.skill-matrix-card, .timeline-card');
+    // Navigation entrance logic (slides items in one by one)
+    navItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(-30px)';
+        item.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+        setTimeout(() => {
+            item.style.opacity = '1';
+            item.style.transform = 'translateX(0)';
+        }, 150 * index + 300);
+    });
+
+    // Premium Reveal Animation for ALL sections
+    // This selection now captures all major containers and their direct headers/cards
+    const revealElements = document.querySelectorAll(
+        '.panel-header, .hero-container > *, ' + 
+        '.about-images-hero, .about-card-container, ' +
+        '.skill-matrix-card, .portfolio-card, .edu-step-row, ' +
+        '.cert-card, .contact-container > *, .event-horizontal-card, ' +
+        '.community-event-box, .skill-item-row, .panel > p, .panel > div:not(.sidebar)'
+    );
+
     const revealObserverOptions = {
-        threshold: 0.2,
-        rootMargin: '0px 0px -50px 0px'
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
     };
 
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('reveal');
-                revealObserver.unobserve(entry.target);
             }
         });
     }, revealObserverOptions);
 
-    revealCards.forEach(card => revealObserver.observe(card));
+    revealElements.forEach((el, index) => {
+        if (!el.classList.contains('scroll-reveal')) {
+            el.classList.add('scroll-reveal');
+        }
+        
+        // Add staggered delays for items in the same container
+        const parent = el.parentElement;
+        const indexInParent = Array.from(parent.children).indexOf(el);
+        if (indexInParent > 0) {
+            el.style.transitionDelay = `${indexInParent * 0.1}s`;
+        }
+        
+        // Specialized classes for About section to slide in from different sides
+        if (el.closest('#about')) {
+            if (el.classList.contains('about-images-hero')) el.classList.add('reveal-left');
+            if (el.classList.contains('about-card-container')) el.classList.add('reveal-right');
+        }
+        
+        revealObserver.observe(el);
+    });
 
     // Project & Internship Toggle Logic
     const toggleBtns = document.querySelectorAll('.toggle-btn');
