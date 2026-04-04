@@ -659,160 +659,198 @@ body {
     font-size: 0.9rem;
 }
 
-/* --- Cinematic Vertical Education Timeline --- */
-.education-timeline {
-    max-width: 1000px;
-    margin: 3rem auto 0;
-    position: relative;
-    padding: 2rem 0;
-}
-
-.education-timeline::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    top: 0;
-    width: 2px;
-    height: 100%;
-    background: linear-gradient(to bottom, transparent, var(--cyan), var(--cyan), transparent);
-    opacity: 0.2;
-}
-
-.timeline-item {
+/* --- Horizontal Education Steps --- */
+.education-steps-container {
+    max-width: 1100px;
+    margin: 4rem auto;
     display: flex;
-    justify-content: flex-end;
-    padding-right: 50%;
-    position: relative;
-    margin-bottom: 5rem;
+    flex-direction: column;
+    gap: 5rem; /* Increased spacing between stages */
+}
+
+.edu-step-row {
     width: 100%;
-}
-
-.timeline-item:nth-child(even) {
-    justify-content: flex-start;
-    padding-right: 0;
-    padding-left: 50%;
-}
-
-.timeline-dot {
-    position: absolute;
-    left: 50%;
-    top: 30px;
-    transform: translateX(-50%);
-    width: 24px;
-    height: 24px;
-    background: var(--bg-dark);
-    border: 4px solid var(--cyan);
-    border-radius: 4px;
-    z-index: 10;
-    box-shadow: 0 0 20px var(--cyan);
-}
-
-.timeline-card {
-    width: 100%;
-    max-width: 440px;
-    margin: 0 50px;
-    background: rgba(13, 20, 37, 0.4);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(0, 229, 255, 0.15);
-    border-radius: 8px;
-    padding: 2.5rem;
     position: relative;
+}
+
+.edu-step-bar {
+    background: var(--bg-panel);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 40px; /* Reduced from 100px for a more modern pill look */
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 2.5rem 5rem;
     transition: var(--transition);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    z-index: 1;
 }
 
-.timeline-card:hover {
-    transform: scale(1.02) translateY(-10px);
+.edu-step-row.odd .edu-step-bar {
+    padding-right: 160px; /* Make room for circle on right */
+}
+
+.edu-step-row.even .edu-step-bar {
+    padding-left: 160px; /* Make room for circle on left */
+}
+
+.edu-step-bar:hover {
     border-color: var(--cyan);
-    box-shadow: 0 20px 60px rgba(0, 229, 255, 0.12);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0, 229, 255, 0.15);
 }
 
-.edu-year-badge {
+.step-number-circle {
     position: absolute;
-    top: -18px;
-    background: linear-gradient(135deg, #0ea5e9, var(--cyan));
+    width: 140px; /* Reduced size */
+    height: 140px; /* Reduced size */
+    background: var(--cyan);
     color: var(--bg-dark);
-    padding: 0.5rem 1.4rem;
-    border-radius: 8px;
-    font-weight: 800;
-    font-size: 0.9rem;
-    box-shadow: 0 8px 20px rgba(0, 229, 255, 0.3);
-    z-index: 5;
-}
-
-.timeline-item:nth-child(odd) .edu-year-badge {
-    right: 30px;
-}
-
-.timeline-item:nth-child(even) .edu-year-badge {
-    left: 30px;
-}
-
-.timeline-card h3 {
-    font-size: 1.6rem;
-    color: var(--text-white);
-    margin-bottom: 0.6rem;
-    font-weight: 800;
-}
-
-.timeline-college {
-    color: var(--cyan);
-    font-weight: 700;
-    font-size: 1.1rem;
-    margin-bottom: 1.8rem;
-    display: block;
-}
-
-.timeline-stats {
+    border-radius: 50%;
     display: flex;
-    gap: 1rem;
-    margin-bottom: 1.8rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem; /* Adjusted font size */
+    font-weight: 900;
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.5);
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
-.stat-chip {
-    background: rgba(0, 229, 255, 0.08);
-    padding: 0.6rem 1.2rem;
-    border-radius: 12px;
-    font-size: 0.9rem;
+.step-number-circle::after {
+    content: 'Lorem ipsum';
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-top: -2px;
+    opacity: 0.8;
+}
+
+/* Precise positioning for the circles */
+.edu-step-row.odd .step-number-circle {
+    right: 20px;
+}
+
+.edu-step-row.even .step-number-circle {
+    left: 20px;
+}
+
+.step-icon-side {
+    width: 60px;
+    font-size: 2.5rem;
     color: var(--cyan);
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.edu-step-row.odd .step-icon-side {
+    margin-right: 2.5rem;
+}
+
+.edu-step-row.even .step-icon-side {
+    margin-left: 2.5rem;
+    order: 2; /* Push icon to right if circle is on left */
+}
+
+.step-text-side {
+    flex: 1;
+    z-index: 2;
+}
+
+.edu-step-row.even .step-text-side {
+    text-align: right;
+}
+
+.step-badge {
+    background: rgba(0, 229, 255, 0.1);
+    color: var(--cyan);
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: inline-block;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+.step-text-side h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+}
+
+.step-text-side h4 {
+    color: var(--cyan);
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+}
+
+.step-year {
+    font-size: 0.95rem;
     font-weight: 700;
-    border: 1px solid rgba(0, 229, 255, 0.1);
+    margin-bottom: 1rem;
+    color: var(--text-white);
 }
 
-.timeline-desc {
-    color: var(--text-dim);
-    line-height: 1.8;
+.step-desc {
     font-size: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    padding-top: 1.5rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    max-width: 600px;
 }
 
-@media (max-width: 850px) {
-    .education-timeline::before {
-        left: 30px;
+.edu-step-row.even .step-desc {
+    margin-left: auto;
+}
+
+/* Responsiveness */
+@media (max-width: 900px) {
+    .edu-step-bar {
+        border-radius: 24px;
+        min-height: auto;
+        padding: 4.5rem 1.5rem 2rem !important;
+        flex-direction: column;
+        text-align: center !important;
+        gap: 1.5rem;
     }
 
-    .timeline-item {
-        justify-content: flex-start !important;
-        padding-left: 60px !important;
-        padding-right: 0 !important;
-    }
-
-    .timeline-dot {
-        left: 30px;
-    }
-
-    .timeline-card {
-        max-width: 100%;
+    .step-number-circle {
+        width: 100px;
+        height: 100px;
+        font-size: 1.8rem;
+        position: absolute;
+        top: 0;
+        left: 50% !important;
+        right: auto !important;
+        transform: translate(-50%, -50%);
         margin: 0;
     }
 
-    .timeline-item:nth-child(even) .edu-year-badge,
-    .timeline-item:nth-child(odd) .edu-year-badge {
-        left: 20px;
-        right: auto;
+    .step-number-circle::after {
+        display: none;
+    }
+
+    .step-icon-side {
+        order: -1 !important;
+        margin: 0 !important;
+    }
+
+    .step-text-side {
+        text-align: center !important;
+    }
+
+    .step-desc {
+        max-width: 100%;
+        margin: 0 auto;
     }
 }
+
+
+
 
 /* --- Certifications & Engagement --- */
 .cert-toggle-container {
@@ -1524,171 +1562,162 @@ body {
 .contact-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+    gap: 3rem;
     max-width: 1200px;
     margin: 0 auto;
+    padding: 2rem;
 }
 
 .contact-info-card,
 .contact-form-card {
-    background: rgba(13, 20, 37, 0.6);
-    border: 1px solid rgba(0, 229, 255, 0.2);
-    border-radius: 12px;
-    padding: 2.5rem;
+    background: var(--bg-panel);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 3rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    height: 100%;
 }
 
 .contact-section-title {
     font-size: 1.8rem;
     color: var(--cyan);
-    margin-bottom: 2rem;
-    font-weight: 700;
+    margin-bottom: 2.5rem;
+    font-weight: 800;
 }
 
-.contact-item {
+.contact-items-list {
     display: flex;
-    align-items: flex-start;
-    gap: 1.2rem;
-    margin-bottom: 1.8rem;
-    padding-bottom: 1.8rem;
+    flex-direction: column;
+}
+
+.contact-item-v2 {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.contact-item:last-child {
+.contact-item-v2:last-child {
     border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
 }
 
-.contact-icon {
+.contact-item-v2 i {
+    width: 45px;
+    height: 45px;
     background: rgba(0, 229, 255, 0.1);
-    width: 50px;
-    height: 50px;
-    border-radius: 8px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--cyan);
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     flex-shrink: 0;
 }
 
-.contact-details h4 {
+.item-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.item-content label {
+    font-size: 0.85rem;
+    font-weight: 700;
     color: var(--cyan);
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-.contact-details p {
+.item-content span, 
+.item-content a {
     color: var(--text-white);
-    font-size: 0.95rem;
-    line-height: 1.5;
-}
-
-.contact-link {
-    color: #00b4d8;
+    font-size: 1.05rem;
     text-decoration: none;
     transition: var(--transition);
 }
 
-.contact-link:hover {
+.item-content a:hover {
     color: var(--cyan);
 }
 
-/* Contact Form Styles */
-.contact-form {
+/* Contact Form Styles V2 */
+.contact-form-v2 {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
 }
 
-.form-group {
-    width: 100%;
-}
-
-.form-group input,
-.form-group textarea {
+.form-group-v2 input,
+.form-group-v2 textarea {
     width: 100%;
     background: rgba(7, 11, 20, 0.5);
     border: 1px solid rgba(0, 229, 255, 0.2);
-    border-radius: 8px;
-    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    padding: 1.2rem;
     color: var(--text-white);
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-family: 'Inter', sans-serif;
     transition: var(--transition);
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: rgba(148, 163, 184, 0.6);
+.form-group-v2 input::placeholder,
+.form-group-v2 textarea::placeholder {
+    color: var(--text-dim);
+    opacity: 0.6;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
+.form-group-v2 input:focus,
+.form-group-v2 textarea:focus {
     outline: none;
     border-color: var(--cyan);
-    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);
+    background: rgba(0, 229, 255, 0.05);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.1);
 }
 
-.form-group textarea {
+.form-group-v2 textarea {
     resize: vertical;
-    min-height: 120px;
 }
 
-.send-btn {
+.send-message-btn {
+    margin-top: 1rem;
     background: transparent;
     border: 2px solid var(--cyan);
     color: var(--cyan);
-    padding: 1rem 2rem;
-    border-radius: 8px;
-    font-size: 0.95rem;
+    padding: 1.2rem;
+    border-radius: 12px;
     font-weight: 700;
-    letter-spacing: 1px;
+    font-size: 1rem;
     cursor: pointer;
-    transition: var(--transition);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.8rem;
+    transition: var(--transition);
 }
 
-.send-btn:hover {
+.send-message-btn:hover {
     background: var(--cyan);
     color: var(--bg-dark);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 229, 255, 0.3);
+    box-shadow: 0 10px 25px var(--blue-glow);
+    transform: translateY(-3px);
 }
 
- 
- /* Responsive Contact Section */
- @media (max-width: 992px) {
-     .contact-container {
-         grid-template-columns: 1fr;
-     }
- }
- 
- @media (max-width: 600px) {
- 
-     .contact-info-card,
-     .contact-form-card {
-         padding: 1.5rem;
-     }
- 
-     .contact-section-title {
-         font-size: 1.5rem;
-     }
- 
-     .contact-item {
-         gap: 1rem;
-     }
- 
-     .contact-icon {
-         width: 40px;
-         height: 40px;
-         font-size: 1.1rem;
-     }
- }
+@media (max-width: 992px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .contact-info-card,
+    .contact-form-card {
+        padding: 2rem 1.5rem;
+    }
+    .contact-section-title {
+        font-size: 1.5rem;
+    }
+}
 
 /* --- Enhanced About Me Grid --- */
 .about-detailed-grid {

@@ -381,54 +381,49 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             title: 'First Time on Stage',
-            meta: 'Group Work',
+            meta: 'stepped up',
             desc: 'For the first time, I got the opportunity to handle and present a session in front of everyone. Despite initial nervousness, I stepped forward and confidently delivered my part. This experience helped me improve my communication and presentation skills. It also pushed me out of my comfort zone and gave me real confidence.🤗🤗',
             photos: [
                 'assets/tech memes.img.jpeg'
             ]
         },
         {
-            title: 'Byte Bash Blitz',
-            meta: 'Coding Competition - 2025',
-            desc: 'Snapshots from the high-energy coding competition, featuring winners and project demos.',
+            title: 'Nothing can stop us',
+            meta: 'unstoppable',
+            desc: '✨ Nothing can stop us — only push us forward. This session showed the power of mindset and teamwork. Even as rookies, we stepped up with confidence and courage. We learned, explored, and grew together. Every challenge became an opportunity to improve. Strong, focused, and unstoppable — this is just the beginning. 💻🔥',
             photos: [
-                'assets/badgeday.img.jpeg',
-                'assets/bashercerification.img.jpeg',
-                'assets/clanselection.img.jpeg',
-                'assets/badgedaymasterclan.img.jpeg'
+                'assets/techwork.img.jpeg'
             ]
         },
         {
-            title: 'Tech Innovation Expo',
-            meta: 'Exhibition - 2025',
-            desc: 'A showcase of cutting-edge technologies and student-led prototypes in the innovation lab.',
+            title: 'Turned Fear into Confidence',
+            meta: 'Upgraded',
+            desc: '🤖 A proud moment from my Weekly Bash journey. I took my first session infront of rookies, explaining n8n with simple and structured clarity. Despite initial hesitation, I stepped forward and delivered the concept with confidence. I broke down workflow automation in an easy way, helping others connect it with real-world use cases. The session not only improved my communication but also strengthened my understanding. What started as fear turned into confidence — a step forward in my growth.😇',
             photos: [
-                'assets/techwork.img.jpeg',
-                'assets/ai.img.jpeg',
-                'assets/github.img.jpeg',
-                'assets/basher.img.jpeg'
+                'assets/myself2.img.jpeg',
+                'assets/n8nphoto1.img.jpeg',
+                'assets/n8nphoto2.img.jpeg',
+                'assets/n8nphoto3.img.jpeg',
+                'assets/n8nphoto4.img.jpeg'
             ]
         },
         {
-            title: 'AI Workshop Series',
-            meta: 'Learning Segment',
-            desc: 'Interactive sessions focused on machine learning, data science, and AI tool integration.',
+            title: 'Built on Consistency',
+            meta: 'Small Steps Daily',
+            desc: '😃 Consistently participated in Weekly Bash sessions, daily gatherings, and clan meetings. Maintained active involvement in all learning activities, showing commitment, discipline, and continuous improvement. This regular participation helped me stay engaged, learn from peers, and grow both technically and personally.',
             photos: [
-                'assets/ai.img.jpeg',
-                'assets/dataanalaysis.img.jpeg',
-                'assets/techwork.img.jpeg',
-                'assets/github.img.jpeg'
+                'assets/weeklybash.img.jpeg',
+                 'assets/daily gathering.img.jpeg',
+                  'assets/clangrathering.img.jpeg'
             ]
         },
         {
-            title: 'Open Source Day',
-            meta: 'Collaboration Event',
-            desc: 'Celebrating open-source contributions and community-driven development practices.',
+            title: 'Project Showcase',
+            meta: 'Built and Presented',
+            desc: '👩‍💻 Showcased my projects in the community, presenting the work I built with dedication and consistency. Each project reflects my learning journey, problem-solving approach, and hands-on experience. Whether small or complex, every project represents the effort and time I invested in improving my skills.📈.',
             photos: [
-                'assets/github.img.jpeg',
-                'assets/bashercerification.img.jpeg',
-                'assets/clanselection.img.jpeg',
-                'assets/badgeday.img.jpeg'
+                'assets/projectshowcase.img.jpeg'
+                
             ]
         }
     ];
