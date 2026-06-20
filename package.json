@@ -9,5 +9,8 @@
   },
   "keywords": [],
   "author": "Ancy",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "@emailjs/browser": "^4.4.1"
+  }
 }

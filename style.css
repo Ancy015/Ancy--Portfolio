@@ -9,8 +9,21 @@
     --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-html {
+html,
+body,
+#community-view,
+.community-event-grid,
+.community-event-box {
     scroll-behavior: smooth;
+}
+
+/* Page-level vertical scroll snapping for smoother full-site scrolling */
+html, body {
+    scroll-snap-type: y proximity;
+}
+
+.panel {
+    scroll-snap-align: start;
 }
 
 * {

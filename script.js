@@ -218,6 +218,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (content.id === target) {
                         content.classList.add('active');
                         content.style.display = 'block';
+                        if (target === 'community-view') {
+                            content.scrollIntoView({ behavior: 'smooth' });
+                        }
                     } else {
                         content.classList.remove('active');
                         content.style.display = 'none';
@@ -666,7 +669,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const currentIdx = parseInt(box.getAttribute('data-photo-index'));
                 activeEventIndex = eventIndex;
                 activePhotoIndex = currentIdx;
-                openEventModal(eventIndex);
+                // Center the clicked box before opening the modal to keep the scroll smooth.
+                box.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+                setTimeout(() => openEventModal(eventIndex), 220);
             });
 
         });
@@ -749,27 +754,46 @@ document.addEventListener('DOMContentLoaded', () => {
     // Contact Form Handling
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
+        // Resolve EmailJS config from env.js (browser) or fall back to embedded values.
+        const EMAILJS_CONFIG = (window.__EMAILJS_CONFIG__ || {
+            serviceId: 'service_5kmwirf',
+            templateId: 'template_hgb0iuq',
+            publicKey: 'OO63GVdoR8giFHY0I'
+        });
+
+        if (typeof emailjs === 'undefined') {
+            console.error('EmailJS library is not loaded. Ensure email.min.js is included before script.js.');
+        } else if (emailjs.init) {
+            // Optional when passing publicKey to sendForm, but safe to call.
+            try { emailjs.init(EMAILJS_CONFIG.publicKey); } catch (err) { console.warn('EmailJS init failed:', err); }
+        }
+
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const subject = document.getElementById('subject').value;
-            const message = document.getElementById('message').value;
-            
+
             // Simple email validation
+            const email = document.getElementById('email').value;
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(email)) {
                 alert('Please enter a valid email address');
                 return;
             }
-            
-            // Here you would typically send the form data to a backend
-            // For now, we'll just show a success message
-            alert(`Thank you ${name}! Your message has been received. I'll get back to you soon at ${email}`);
-            
-            // Reset form
-            contactForm.reset();
+
+            // Debug: show resolved config in console before sending
+            try { console.log('EMAILJS_CONFIG', EMAILJS_CONFIG); } catch (e) {}
+
+            // Send the form using EmailJS using values from `env.js` or the fallback above
+            emailjs.sendForm(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, contactForm, EMAILJS_CONFIG.publicKey)
+            .then(() => {
+                alert('Message sent!');
+                contactForm.reset();
+            })
+            .catch((error) => {
+                console.error('EmailJS error:', error);
+                const status = error && error.status ? error.status : 'unknown';
+                const text = error && error.text ? error.text : (error && error.message ? error.message : 'No additional info');
+                alert(`Failed to send message (${status}): ${text}`);
+            });
         });
     }
 });

@@ -827,16 +827,16 @@
                         <h3 class="contact-section-title">Send Me a Message</h3>
                         <form id="contactForm" class="contact-form-v2">
                             <div class="form-group-v2">
-                                <input type="text" id="name" placeholder="Your Name" required>
+                                <input type="text" id="name" name="user_name" placeholder="Your Name" required>
                             </div>
                             <div class="form-group-v2">
-                                <input type="email" id="email" placeholder="Your Email" required>
+                                <input type="email" id="email" name="user_email" placeholder="Your Email" required>
                             </div>
                             <div class="form-group-v2">
-                                <input type="text" id="subject" placeholder="Subject" required>
+                                <input type="text" id="subject" name="subject" placeholder="Subject" required>
                             </div>
                             <div class="form-group-v2">
-                                <textarea id="message" placeholder="Your Message" rows="6" required></textarea>
+                                <textarea id="message" name="message" placeholder="Your Message" rows="6" required></textarea>
                             </div>
                             <button type="submit" class="send-message-btn">
                                 <i class="fas fa-paper-plane"></i> SEND MESSAGE
@@ -849,6 +849,9 @@
     </div>
 
     <!-- Custom JS -->
+    <!-- EmailJS (browser) - loads global `emailjs` -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="env.js"></script>
     <script src="script.js"></script>
 </body>
 
